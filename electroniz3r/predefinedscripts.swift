@@ -21,7 +21,7 @@ func getCommandForPredefinedScript(script: PredefinedScripts) -> String {
     
     switch script {
     case .calc:
-        return spawnCommandWrapper(cmd: "/System/Applications/Calculator.app/Contents/MacOS/Calculator", args: nil)
+        return spawnCommandWrapper(cmd: "open", args: ["/System/Applications/Calculator.app/"])
     case .screenshot:
         print("Check /tmp/screenshot.jpg".green)
         return spawnCommandWrapper(cmd: "/usr/sbin/screencapture", args: ["-x", "-t", "jpg", "/tmp/screenshot.jpg"])
